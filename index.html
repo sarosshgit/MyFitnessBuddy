@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyFitnessBuddy - Professional Fitness Tracking</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h2>MyFitnessBuddy</h2>
+            </div>
+            <div class="nav-links" id="navLinks">
+                <div class="nav-guest">
+                    <a href="#" onclick="showPage('home')" class="nav-link active">Home</a>
+                    <a href="#" onclick="showPage('login')" class="nav-link">Login</a>
+                    <a href="#" onclick="showPage('signup')" class="nav-link">Sign Up</a>
+                </div>
+                <div class="nav-user hidden">
+                    <a href="#" onclick="showPage('dashboard')" class="nav-link">Dashboard</a>
+                    <a href="#" onclick="showPage('profile')" class="nav-link">BMI Tracker</a>
+                    <a href="#" onclick="showPage('tracking')" class="nav-link">Activity</a>
+                    <a href="#" onclick="showPage('subscription')" class="nav-link">Premium</a>
+                    <a href="#" id="adminLink" onclick="showPage('admin')" class="nav-link hidden">Admin</a>
+                    <a href="#" onclick="logout()" class="nav-link">Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Landing Page -->
+        <div id="home" class="page active">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="container">
+                    <div class="hero-content">
+                        <h1>Track Your Fitness Journey</h1>
+                        <p class="hero-subtitle">Professional fitness tracking with advanced BMI monitoring and activity logging</p>
+                        <div class="hero-buttons">
+                            <button class="btn btn--primary btn--lg" onclick="showPage('signup')">Get Started</button>
+                            <button class="btn btn--secondary btn--lg" onclick="showPage('login')">Sign In</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features Section -->
+            <section class="features">
+                <div class="container">
+                    <h2 class="section-title">Why Choose MyFitnessBuddy?</h2>
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">📊</div>
+                            <h3>Advanced BMI Tracking</h3>
+                            <p>Monitor your BMI trends with interactive charts and historical data analysis.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🏃‍♂️</div>
+                            <h3>Activity Logging</h3>
+                            <p>Log various activities including running, cycling, swimming, and more.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">📈</div>
+                            <h3>Performance Analytics</h3>
+                            <p>Get detailed insights into your fitness progress with comprehensive analytics.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Leadership Section -->
+            <section class="leadership">
+                <div class="container">
+                    <h2 class="section-title">Meet Our Leadership</h2>
+                    <div class="leadership-grid">
+                        <div class="leader-card">
+                            <div class="leader-avatar">SM</div>
+                            <h3>Sarossh Mundroinaa</h3>
+                            <p class="leader-title">Chief Executive Officer</p>
+                            <p>Visionary leader driving innovation in fitness technology.</p>
+                        </div>
+                        <div class="leader-card">
+                            <div class="leader-avatar">PS</div>
+                            <h3>Pavan Singh</h3>
+                            <p class="leader-title">Co-Founder</p>
+                            <p>Expert in product development and user experience design.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Login Page -->
+        <div id="login" class="page">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <h2>Sign In to MyFitnessBuddy</h2>
+                    <form id="loginForm" onsubmit="handleLogin(event)">
+                        <div class="form-group">
+                            <label for="loginEmail" class="form-label">Email</label>
+                            <input type="email" id="loginEmail" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword" class="form-label">Password</label>
+                            <input type="password" id="loginPassword" class="form-control" required>
+                        </div>
+                        <button type="submit" class="btn btn--primary btn--full-width">Sign In</button>
+                    </form>
+                    <div class="auth-footer">
+                        <p>Don't have an account? <a href="#" onclick="showPage('signup')">Sign up</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Signup Page -->
+        <div id="signup" class="page">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <h2>Join MyFitnessBuddy</h2>
+                    <form id="signupForm" onsubmit="handleSignup(event)">
+                        <div class="form-group">
+                            <label for="signupName" class="form-label">Full Name</label>
+                            <input type="text" id="signupName" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signupEmail" class="form-label">Email</label>
+                            <input type="email" id="signupEmail" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signupUsername" class="form-label">Username</label>
+                            <input type="text" id="signupUsername" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signupDob" class="form-label">Date of Birth</label>
+                            <input type="date" id="signupDob" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signupPassword" class="form-label">Password</label>
+                            <input type="password" id="signupPassword" class="form-control" required>
+                        </div>
+                        <button type="submit" class="btn btn--primary btn--full-width">Create Account</button>
+                    </form>
+                    <div class="auth-footer">
+                        <p>Already have an account? <a href="#" onclick="showPage('login')">Sign in</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard -->
+        <div id="dashboard" class="page">
+            <div class="container">
+                <div class="dashboard-header">
+                    <h1>Welcome back, <span id="userName"></span>!</h1>
+                    <p class="dashboard-subtitle">Here's your fitness overview</p>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="stats-card">
+                        <h3>Current BMI</h3>
+                        <div class="stat-value" id="currentBMI">--</div>
+                        <div class="stat-label" id="bmiCategory">No data</div>
+                    </div>
+                    <div class="stats-card">
+                        <h3>Weight</h3>
+                        <div class="stat-value" id="currentWeight">--</div>
+                        <div class="stat-label">kg</div>
+                    </div>
+                    <div class="stats-card">
+                        <h3>Total Activities</h3>
+                        <div class="stat-value" id="totalActivities">0</div>
+                        <div class="stat-label">logged</div>
+                    </div>
+                    <div class="stats-card">
+                        <h3>This Week</h3>
+                        <div class="stat-value" id="weeklyDuration">0</div>
+                        <div class="stat-label">minutes</div>
+                    </div>
+                </div>
+
+                <div class="dashboard-content">
+                    <div class="chart-section">
+                        <h3>BMI Trend</h3>
+                        <div class="chart-container" style="position: relative; height: 300px;">
+                            <canvas id="bmiChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="recent-activities">
+                        <h3>Recent Activities</h3>
+                        <div class="activities-list" id="recentActivities">
+                            <!-- Activities will be populated here -->
+                        </div>
+                        <div class="dashboard-actions">
+                            <button class="btn btn--primary" onclick="showPage('profile')">Log BMI</button>
+                            <button class="btn btn--secondary" onclick="showPage('tracking')">Log Activity</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BMI Tracker (Profile) -->
+        <div id="profile" class="page">
+            <div class="container">
+                <h1>BMI Tracker</h1>
+                
+                <div class="profile-content">
+                    <div class="bmi-form-section">
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>Record New BMI Data</h3>
+                                <form id="bmiForm" onsubmit="handleBMISubmit(event)">
+                                    <div class="form-group">
+                                        <label for="weight" class="form-label">Weight (kg)</label>
+                                        <input type="number" id="weight" class="form-control" step="0.1" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="height" class="form-label">Height (cm)</label>
+                                        <input type="number" id="height" class="form-control" step="0.1" required>
+                                    </div>
+                                    <button type="submit" class="btn btn--primary">Calculate & Save BMI</button>
+                                </form>
+                                
+                                <div id="bmiResult" class="bmi-result hidden">
+                                    <h4>Your BMI: <span id="calculatedBMI"></span></h4>
+                                    <p>Category: <span id="calculatedCategory" class="status"></span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bmi-chart-section">
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>BMI Trend Chart</h3>
+                                <div class="chart-container" style="position: relative; height: 300px;">
+                                    <canvas id="profileBmiChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bmi-history-section">
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>BMI History</h3>
+                                <div class="table-container">
+                                    <table class="data-table" id="bmiHistoryTable">
+                                        <thead>
+                                            <tr>
+                                                <th>Date</th>
+                                                <th>Weight (kg)</th>
+                                                <th>Height (cm)</th>
+                                                <th>BMI</th>
+                                                <th>Category</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="bmiHistoryBody">
+                                            <!-- BMI history will be populated here -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BMI Categories Info -->
+                    <div class="bmi-categories">
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>BMI Categories</h3>
+                                <div class="categories-grid">
+                                    <div class="category-item">
+                                        <span class="status status--info">Underweight</span>
+                                        <span>BMI < 18.5</span>
+                                    </div>
+                                    <div class="category-item">
+                                        <span class="status status--success">Normal</span>
+                                        <span>BMI 18.5 - 24.9</span>
+                                    </div>
+                                    <div class="category-item">
+                                        <span class="status status--warning">Overweight</span>
+                                        <span>BMI 25 - 29.9</span>
+                                    </div>
+                                    <div class="category-item">
+                                        <span class="status status--error">Obese</span>
+                                        <span>BMI ≥ 30</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Activity Tracking -->
+        <div id="tracking" class="page">
+            <div class="container">
+                <h1>Activity Tracker</h1>
+                
+                <div class="tracking-content">
+                    <div class="activity-form-section">
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>Log New Activity</h3>
+                                <form id="activityForm" onsubmit="handleActivitySubmit(event)">
+                                    <div class="form-group">
+                                        <label for="activityType" class="form-label">Activity Type</label>
+                                        <select id="activityType" class="form-control" required>
+                                            <option value="">Select activity</option>
+                                            <option value="Running">Running</option>
+                                            <option value="Cycling">Cycling</option>
+                                            <option value="Walking">Walking</option>
+                                            <option value="Swimming">Swimming</option>
+                                            <option value="Weightlifting">Weightlifting</option>
+                                            <option value="Yoga">Yoga</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="duration" class="form-label">Duration (minutes)</label>
+                                        <input type="number" id="duration" class="form-control" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="distance" class="form-label">Distance (km)</label>
+                                        <input type="number" id="distance" class="form-control" step="0.1" placeholder="Optional">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="calories" class="form-label">Calories Burned</label>
+                                        <input type="number" id="calories" class="form-control" placeholder="Optional">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="notes" class="form-label">Notes</label>
+                                        <textarea id="notes" class="form-control" rows="3" placeholder="How did it feel?"></textarea>
+                                    </div>
+                                    <button type="submit" class="btn btn--primary">Log Activity</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="activity-stats-section">
+                        <div class="stats-row">
+                            <div class="stats-card">
+                                <h3>Total Activities</h3>
+                                <div class="stat-value" id="statsTotal">0</div>
+                            </div>
+                            <div class="stats-card">
+                                <h3>Total Duration</h3>
+                                <div class="stat-value" id="statsDuration">0</div>
+                                <div class="stat-label">minutes</div>
+                            </div>
+                            <div class="stats-card">
+                                <h3>Total Distance</h3>
+                                <div class="stat-value" id="statsDistance">0</div>
+                                <div class="stat-label">km</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="activity-history-section">
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>Activity History</h3>
+                                <div class="table-container">
+                                    <table class="data-table" id="activityHistoryTable">
+                                        <thead>
+                                            <tr>
+                                                <th>Date</th>
+                                                <th>Activity</th>
+                                                <th>Duration</th>
+                                                <th>Distance</th>
+                                                <th>Calories</th>
+                                                <th>Notes</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="activityHistoryBody">
+                                            <!-- Activity history will be populated here -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Subscription Page -->
+        <div id="subscription" class="page">
+            <div class="container">
+                <h1>Choose Your Plan</h1>
+                <p class="subscription-subtitle">Unlock premium features to supercharge your fitness journey</p>
+                
+                <div class="pricing-grid">
+                    <div class="pricing-card">
+                        <h3>Basic Plan</h3>
+                        <div class="price">₹299<span>/month</span></div>
+                        <ul class="features-list">
+                            <li>BMI Tracking</li>
+                            <li>Activity Logging</li>
+                            <li>Basic Analytics</li>
+                        </ul>
+                        <button class="btn btn--outline btn--full-width" onclick="selectPlan('basic', 299)">Choose Basic</button>
+                    </div>
+                    
+                    <div class="pricing-card featured">
+                        <div class="popular-badge">Most Popular</div>
+                        <h3>Premium Plan</h3>
+                        <div class="price">₹599<span>/month</span></div>
+                        <ul class="features-list">
+                            <li>All Basic Features</li>
+                            <li>Advanced Analytics</li>
+                            <li>Nutrition Tracking</li>
+                            <li>Personal Trainer Chat</li>
+                        </ul>
+                        <button class="btn btn--primary btn--full-width" onclick="selectPlan('premium', 599)">Choose Premium</button>
+                    </div>
+                    
+                    <div class="pricing-card">
+                        <h3>Pro Plan</h3>
+                        <div class="price">₹999<span>/month</span></div>
+                        <ul class="features-list">
+                            <li>All Premium Features</li>
+                            <li>Custom Workout Plans</li>
+                            <li>Video Consultations</li>
+                            <li>Priority Support</li>
+                        </ul>
+                        <button class="btn btn--outline btn--full-width" onclick="selectPlan('pro', 999)">Choose Pro</button>
+                    </div>
+                </div>
+
+                <!-- Payment Modal -->
+                <div id="paymentModal" class="modal hidden">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3>Complete Your Purchase</h3>
+                            <button class="modal-close" onclick="closePaymentModal()">&times;</button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="payment-summary">
+                                <p><strong>Plan:</strong> <span id="selectedPlan"></span></p>
+                                <p><strong>Amount:</strong> ₹<span id="selectedAmount"></span>/month</p>
+                            </div>
+                            <div class="payment-form">
+                                <p class="payment-note">This is a demo. In production, this would integrate with Razorpay.</p>
+                                <button class="btn btn--primary btn--full-width" onclick="processPayment()">Complete Payment</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Section -->
+                <div class="faq-section">
+                    <h2>Frequently Asked Questions</h2>
+                    <div class="faq-item">
+                        <h4>Can I cancel my subscription anytime?</h4>
+                        <p>Yes, you can cancel your subscription at any time. Your access will continue until the end of your billing cycle.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h4>Is my data secure?</h4>
+                        <p>Absolutely. We use industry-standard encryption to protect your personal and fitness data.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h4>Can I upgrade or downgrade my plan?</h4>
+                        <p>Yes, you can change your plan at any time. Changes will be prorated based on your current billing cycle.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div id="admin" class="page">
+            <div class="container">
+                <h1>Admin Dashboard</h1>
+                <p class="admin-subtitle">System overview and user management</p>
+                
+                <div class="admin-stats">
+                    <div class="stats-card">
+                        <h3>Total Users</h3>
+                        <div class="stat-value" id="adminTotalUsers">0</div>
+                    </div>
+                    <div class="stats-card">
+                        <h3>Premium Users</h3>
+                        <div class="stat-value" id="adminPremiumUsers">0</div>
+                    </div>
+                    <div class="stats-card">
+                        <h3>Total Activities</h3>
+                        <div class="stat-value" id="adminTotalActivities">0</div>
+                    </div>
+                    <div class="stats-card">
+                        <h3>BMI Records</h3>
+                        <div class="stat-value" id="adminTotalBMI">0</div>
+                    </div>
+                </div>
+
+                <div class="admin-content">
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>User Management</h3>
+                            <div class="table-container">
+                                <table class="data-table" id="usersTable">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Name</th>
+                                            <th>Email</th>
+                                            <th>Username</th>
+                                            <th>Premium</th>
+                                            <th>Admin</th>
+                                            <th>Date of Birth</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="usersTableBody">
+                                        <!-- Users will be populated here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="company-info-section">
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>Company Leadership</h3>
+                                <div class="leadership-info">
+                                    <div class="leader-info">
+                                        <strong>CEO:</strong> Sarossh Mundroinaa
+                                    </div>
+                                    <div class="leader-info">
+                                        <strong>Co-Founder:</strong> Pavan Singh
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>MyFitnessBuddy</h3>
+                    <p>Professional fitness tracking platform for modern athletes</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Leadership</h4>
+                    <p>CEO: Sarossh Mundroinaa</p>
+                    <p>Co-Founder: Pavan Singh</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Features</h4>
+                    <p>BMI Tracking • Activity Logging • Analytics</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 MyFitnessBuddy. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

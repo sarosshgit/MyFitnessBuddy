@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - FitTracker Pro{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 py-8">
+    <div class="mb-8">
+        <h1 class="text-3xl font-bold text-gray-900">Welcome back, {{ user[1] or user[0] }}!</h1>
+        <p class="text-gray-600">Here's your fitness overview</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- BMI Overview -->
+        <div class="lg:col-span-2">
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h2 class="text-xl font-semibold mb-4">BMI Tracker</h2>
+                {% if latest_bmi %}
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                        <div class="text-center">
+                            <p class="text-2xl font-bold text-blue-600">{{ latest_bmi[2] }}</p>
+                            <p class="text-sm text-gray-600">Current BMI</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-2xl font-bold text-green-600">{{ latest_bmi[0] }} kg</p>
+                            <p class="text-sm text-gray-600">Weight</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-2xl font-bold text-purple-600">{{ latest_bmi[1] }} cm</p>
+                            <p class="text-sm text-gray-600">Height</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-2xl font-bold 
+                               {% if latest_bmi[3] == 'Normal' %}text-green-600
+                               {% elif latest_bmi[3] == 'Underweight' %}text-yellow-600
+                               {% else %}text-red-600{% endif %}">{{ latest_bmi[3] }}</p>
+                            <p class="text-sm text-gray-600">Category</p>
+                        </div>
+                    </div>
+                    <div class="h-64">
+                        <canvas id="bmiChart"></canvas>
+                    </div>
+                {% else %}
+                    <div class="text-center py-8">
+                        <p class="text-gray-500 mb-4">No BMI data available yet</p>
+                        <a href="{{ url_for('profile') }}" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Add BMI Record</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="space-y-6">
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h3 class="text-lg font-semibold mb-4">Quick Actions</h3>
+                <div class="space-y-3">
+                    <a href="{{ url_for('profile') }}" class="block w-full bg-blue-600 text-white text-center py-2 rounded hover:bg-blue-700">Log BMI</a>
+                    <a href="{{ url_for('tracking') }}" class="block w-full bg-green-600 text-white text-center py-2 rounded hover:bg-green-700">Log Activity</a>
+                    <a href="{{ url_for('subscription') }}" class="block w-full bg-purple-600 text-white text-center py-2 rounded hover:bg-purple-700">Upgrade Premium</a>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h3 class="text-lg font-semibold mb-4">Weekly Summary</h3>
+                <div class="space-y-3">
+                    <div class="flex justify-between">
+                        <span class="text-gray-600">Activities Logged</span>
+                        <span class="font-semibold">{{ recent_activities|length }}</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-600">BMI Records</span>
+                        <span class="font-semibold">{% if latest_bmi %}1{% else %}0{% endif %}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Activities -->
+    <div class="mt-8 bg-white rounded-lg shadow-lg p-6">
+        <h2 class="text-xl font-semibold mb-4">Recent Activities</h2>
+        {% if recent_activities %}
+            <div class="overflow-x-auto">
+                <table class="min-w-full table-auto">
+                    <thead>
+                        <tr class="bg-gray-50">
+                            <th class="px-4 py-2 text-left">Activity</th>
+                            <th class="px-4 py-2 text-left">Duration</th>
+                            <th class="px-4 py-2 text-left">Distance</th>
+                            <th class="px-4 py-2 text-left">Calories</th>
+                            <th class="px-4 py-2 text-left">Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for activity in recent_activities %}
+                        <tr class="border-b">
+                            <td class="px-4 py-2">{{ activity[0] }}</td>
+                            <td class="px-4 py-2">{{ activity[1] }} min</td>
+                            <td class="px-4 py-2">{% if activity[2] %}{{ activity[2] }} km{% else %}-{% endif %}</td>
+                            <td class="px-4 py-2">{% if activity[3] %}{{ activity[3] }}{% else %}-{% endif %}</td>
+                            <td class="px-4 py-2">{{ activity[4][:10] }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="text-center py-8">
+                <p class="text-gray-500 mb-4">No activities logged yet</p>
+                <a href="{{ url_for('tracking') }}" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">Log Your First Activity</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+// BMI Chart
+{% if latest_bmi %}
+fetch('/api/bmi-chart-data')
+    .then(response => response.json())
+    .then(data => {
+        const ctx = document.getElementById('bmiChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: data.labels,
+                datasets: [{
+                    label: 'BMI',
+                    data: data.data,
+                    borderColor: 'rgb(59, 130, 246)',
+                    backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                    tension: 0.1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        min: 15,
+                        max: 35
+                    }
+                }
+            }
+        });
+    });
+{% endif %}
+</script>
+{% endblock %}

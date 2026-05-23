@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}FitTracker Pro - Professional Fitness Tracking{% endblock %}
+
+{% block content %}
+<div class="bg-gradient-to-r from-blue-600 to-purple-600 text-white">
+    <div class="max-w-7xl mx-auto px-4 py-20">
+        <div class="text-center">
+            <h1 class="text-5xl font-bold mb-6">FitTracker Pro</h1>
+            <p class="text-xl mb-8">Professional fitness tracking platform for modern athletes</p>
+            <div class="space-x-4">
+                {% if not session.user_id %}
+                    <a href="{{ url_for('signup') }}" class="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition duration-300">Get Started</a>
+                    <a href="{{ url_for('login') }}" class="border border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-blue-600 transition duration-300">Login</a>
+                {% else %}
+                    <a href="{{ url_for('dashboard') }}" class="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition duration-300">Go to Dashboard</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="max-w-7xl mx-auto px-4 py-16">
+    <div class="text-center mb-16">
+        <h2 class="text-3xl font-bold mb-4">Why Choose FitTracker Pro?</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto">Our comprehensive fitness tracking platform helps you monitor your health, track activities, and achieve your fitness goals with precision and ease.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="text-center p-6 bg-white rounded-lg shadow-lg">
+            <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                </svg>
+            </div>
+            <h3 class="text-xl font-semibold mb-2">BMI Tracking</h3>
+            <p class="text-gray-600">Monitor your Body Mass Index with detailed history and visual charts to track your progress over time.</p>
+        </div>
+
+        <div class="text-center p-6 bg-white rounded-lg shadow-lg">
+            <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                </svg>
+            </div>
+            <h3 class="text-xl font-semibold mb-2">Activity Logging</h3>
+            <p class="text-gray-600">Log your workouts including running, cycling, walking with duration, distance, and calories burned.</p>
+        </div>
+
+        <div class="text-center p-6 bg-white rounded-lg shadow-lg">
+            <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4"></path>
+                </svg>
+            </div>
+            <h3 class="text-xl font-semibold mb-2">Advanced Analytics</h3>
+            <p class="text-gray-600">Get detailed insights into your fitness journey with comprehensive analytics and progress tracking.</p>
+        </div>
+    </div>
+</div>
+
+<div class="bg-gray-100 py-16">
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold mb-4">Our Leadership Team</h2>
+            <p class="text-gray-600">Meet the visionaries behind FitTracker Pro</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            <div class="text-center bg-white p-6 rounded-lg shadow-lg">
+                <div class="w-24 h-24 bg-blue-500 rounded-full mx-auto mb-4 flex items-center justify-center">
+                    <span class="text-white text-2xl font-bold">SM</span>
+                </div>
+                <h3 class="text-xl font-semibold mb-2">Sarossh Mundroinaa</h3>
+                <p class="text-blue-600 font-medium mb-2">Chief Executive Officer</p>
+                <p class="text-gray-600">Leading the vision for professional fitness tracking and health technology innovation.</p>
+            </div>
+
+            <div class="text-center bg-white p-6 rounded-lg shadow-lg">
+                <div class="w-24 h-24 bg-green-500 rounded-full mx-auto mb-4 flex items-center justify-center">
+                    <span class="text-white text-2xl font-bold">PS</span>
+                </div>
+                <h3 class="text-xl font-semibold mb-2">Pavan Singh</h3>
+                <p class="text-green-600 font-medium mb-2">Co-Founder</p>
+                <p class="text-gray-600">Driving product development and user experience excellence in fitness technology.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

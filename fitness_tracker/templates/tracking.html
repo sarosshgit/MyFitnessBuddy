@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+
+{% block title %}Activity Tracking - FitTracker Pro{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 py-8">
+    <div class="mb-8">
+        <h1 class="text-3xl font-bold text-gray-900">Activity Tracking</h1>
+        <p class="text-gray-600">Log your workouts and monitor your fitness progress</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Activity Input Form -->
+        <div class="lg:col-span-1">
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h2 class="text-xl font-semibold mb-4">Log New Activity</h2>
+                <form method="POST" class="space-y-4">
+                    <div>
+                        <label for="activity_type" class="block text-sm font-medium text-gray-700">Activity Type</label>
+                        <select id="activity_type" name="activity_type" required 
+                                class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                            <option value="">Select Activity</option>
+                            <option value="Running">Running</option>
+                            <option value="Cycling">Cycling</option>
+                            <option value="Walking">Walking</option>
+                            <option value="Swimming">Swimming</option>
+                            <option value="Weightlifting">Weightlifting</option>
+                            <option value="Yoga">Yoga</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="duration" class="block text-sm font-medium text-gray-700">Duration (minutes)</label>
+                        <input type="number" id="duration" name="duration" required min="1"
+                               class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                    </div>
+
+                    <div>
+                        <label for="distance" class="block text-sm font-medium text-gray-700">Distance (km) - Optional</label>
+                        <input type="number" step="0.1" id="distance" name="distance" min="0"
+                               class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                    </div>
+
+                    <div>
+                        <label for="calories_burned" class="block text-sm font-medium text-gray-700">Calories Burned - Optional</label>
+                        <input type="number" id="calories_burned" name="calories_burned" min="0"
+                               class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                    </div>
+
+                    <div>
+                        <label for="notes" class="block text-sm font-medium text-gray-700">Notes - Optional</label>
+                        <textarea id="notes" name="notes" rows="3"
+                                  class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+                                  placeholder="How did you feel? Any observations?"></textarea>
+                    </div>
+
+                    <button type="submit" 
+                            class="w-full bg-green-600 text-white py-2 px-4 rounded hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500">
+                        Log Activity
+                    </button>
+                </form>
+
+                <div class="mt-6 p-4 bg-blue-50 rounded-lg">
+                    <h3 class="font-semibold mb-2 text-blue-800">Quick Tips:</h3>
+                    <ul class="text-sm text-blue-700 space-y-1">
+                        <li>• Log activities immediately after completion</li>
+                        <li>• Include distance for cardio activities</li>
+                        <li>• Add notes about intensity or feelings</li>
+                        <li>• Be consistent with your logging</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Activity History -->
+        <div class="lg:col-span-2">
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h2 class="text-xl font-semibold mb-4">Activity History</h2>
+                {% if activities %}
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full table-auto">
+                            <thead>
+                                <tr class="bg-gray-50">
+                                    <th class="px-4 py-2 text-left">Date</th>
+                                    <th class="px-4 py-2 text-left">Activity</th>
+                                    <th class="px-4 py-2 text-left">Duration</th>
+                                    <th class="px-4 py-2 text-left">Distance</th>
+                                    <th class="px-4 py-2 text-left">Calories</th>
+                                    <th class="px-4 py-2 text-left">Notes</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for activity in activities %}
+                                <tr class="border-b hover:bg-gray-50">
+                                    <td class="px-4 py-2">{{ activity[5][:10] }}</td>
+                                    <td class="px-4 py-2">
+                                        <span class="px-2 py-1 bg-blue-100 text-blue-800 rounded text-sm">
+                                            {{ activity[0] }}
+                                        </span>
+                                    </td>
+                                    <td class="px-4 py-2">{{ activity[1] }} min</td>
+                                    <td class="px-4 py-2">
+                                        {% if activity[2] %}{{ activity[2] }} km{% else %}-{% endif %}
+                                    </td>
+                                    <td class="px-4 py-2">
+                                        {% if activity[3] %}{{ activity[3] }} cal{% else %}-{% endif %}
+                                    </td>
+                                    <td class="px-4 py-2 max-w-xs truncate">
+                                        {% if activity[4] %}{{ activity[4] }}{% else %}-{% endif %}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Activity Statistics -->
+                    <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="bg-green-50 p-4 rounded-lg">
+                            <h3 class="font-semibold text-green-800 mb-2">Total Activities</h3>
+                            <p class="text-2xl font-bold text-green-600">{{ activities|length }}</p>
+                        </div>
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <h3 class="font-semibold text-blue-800 mb-2">Total Duration</h3>
+                            <p class="text-2xl font-bold text-blue-600">
+                                {% set total_duration = activities|sum(attribute=1) %}
+                                {{ total_duration }} min
+                            </p>
+                        </div>
+                        <div class="bg-purple-50 p-4 rounded-lg">
+                            <h3 class="font-semibold text-purple-800 mb-2">Total Distance</h3>
+                            <p class="text-2xl font-bold text-purple-600">
+                                {% set total_distance = activities|selectattr(2)|sum(attribute=2) %}
+                                {{ "%.1f"|format(total_distance) }} km
+                            </p>
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="text-center py-8">
+                        <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </div>
+                        <p class="text-gray-500 mb-4">No activities logged yet</p>
+                        <p class="text-sm text-gray-400">Start your fitness journey by logging your first activity!</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

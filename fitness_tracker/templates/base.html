@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}FitTracker Pro{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="bg-gray-50">
+    <nav class="bg-blue-600 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="{{ url_for('index') }}" class="text-white text-xl font-bold">FitTracker Pro</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    {% if session.user_id %}
+                        <a href="{{ url_for('dashboard') }}" class="text-white hover:text-blue-200">Dashboard</a>
+                        <a href="{{ url_for('profile') }}" class="text-white hover:text-blue-200">Profile</a>
+                        <a href="{{ url_for('tracking') }}" class="text-white hover:text-blue-200">Activity</a>
+                        <a href="{{ url_for('subscription') }}" class="text-white hover:text-blue-200">Premium</a>
+                        <a href="{{ url_for('logout') }}" class="text-white hover:text-blue-200">Logout</a>
+                    {% else %}
+                        <a href="{{ url_for('login') }}" class="text-white hover:text-blue-200">Login</a>
+                        <a href="{{ url_for('signup') }}" class="text-white hover:text-blue-200">Sign Up</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="max-w-7xl mx-auto px-4 py-2">
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} bg-{{ 'green' if category == 'success' else 'red' }}-100 border border-{{ 'green' if category == 'success' else 'red' }}-400 text-{{ 'green' if category == 'success' else 'red' }}-700 px-4 py-3 rounded mb-4">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="bg-gray-800 text-white py-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">FitTracker Pro</h3>
+                    <p class="text-gray-300">Professional fitness tracking platform for modern athletes</p>
+                </div>
+                <div>
+                    <h4 class="text-md font-semibold mb-4">Leadership</h4>
+                    <p class="text-gray-300">CEO: Sarossh Mundroinaa</p>
+                    <p class="text-gray-300">Co-Founder: Pavan Singh</p>
+                </div>
+                <div>
+                    <h4 class="text-md font-semibold mb-4">Contact</h4>
+                    <p class="text-gray-300">Email: support@fittracker.pro</p>
+                    <p class="text-gray-300">Phone: +91 9876543210</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
